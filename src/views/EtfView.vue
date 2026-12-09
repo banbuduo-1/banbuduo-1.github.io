@@ -3,14 +3,9 @@
   <main class="etf-page">
     <!-- 查询输入区 -->
     <div class="etf-search">
-      <input class="etf-input"
-             v-model.trim="code"
-             maxlength="6"
-             inputmode="numeric"
-             placeholder="输入 ETF 代码，如 510300"
-             @keyup.enter="query" />
-      <van-button class="etf-btn" round color="linear-gradient(90deg,#4f8cff,#2f6fe0)"
-                  @click="query">查询</van-button>
+      <input class="etf-input" v-model.trim="code" maxlength="6" inputmode="numeric" placeholder="输入 ETF 代码，如 510300"
+        @keyup.enter="query" />
+      <van-button class="etf-btn" round color="linear-gradient(90deg,#4f8cff,#2f6fe0)" @click="query">查询</van-button>
     </div>
     <!-- 搜索记录：可点击再次查询，单条可删除 -->
     <div v-if="history.length" class="etf-history">
@@ -19,8 +14,7 @@
         <button class="etf-history-clear" @click="clearHistory">清空</button>
       </div>
       <div class="etf-history-list">
-        <span class="etf-history-item" v-for="h in history" :key="h.code"
-              @click="useHistory(h)">
+        <span class="etf-history-item" v-for="h in history" :key="h.code" @click="useHistory(h)">
           <b>{{ h.code }}</b>
           <em>{{ h.name }}</em>
           <i class="etf-h-del" @click.stop="removeHistory(h.code)">×</i>
@@ -67,8 +61,8 @@
       </div>
 
       <!-- 数据分页 -->
-      <van-tabs v-model="tab" class="etf-tabs" :animated="false"
-                color="#4f8cff" title-active-color="#ffffff" title-inactive-color="#8ea0bd">
+      <van-tabs v-model="tab" class="etf-tabs" :animated="false" color="#4f8cff" title-active-color="#ffffff"
+        title-inactive-color="#8ea0bd">
         <!-- 份额 -->
         <van-tab title="份额">
           <div v-if="!shareRows.length" class="etf-tip-box">暂无份额数据</div>
@@ -157,30 +151,16 @@
       <p class="etf-source">数据来源：天天基金 / 东方财富公开数据，仅供参考，不构成投资建议。</p>
     </template>
 
-    <!-- 交易所基金信息：深交所可内嵌，上交所禁止被嵌入 -->
+    <!-- 交易所基金信息：均为新窗口打开，不做页面内嵌 -->
     <div class="etf-exchange">
       <div class="etf-exchange-head">
         <span>交易所基金信息</span>
-        <button class="etf-exchange-open" @click="openExchange">新窗口打开</button>
       </div>
-      <div class="etf-exchange-tabs">
-        <span :class="{ active: exTab === 'szse' }" @click="exTab = 'szse'">深交所</span>
-        <span :class="{ active: exTab === 'sse' }" @click="exTab = 'sse'">上交所</span>
+      <div class="etf-exchange-links">
+        <van-button class="etf-link-btn" plain block @click="openSzse">深交所基金页面</van-button>
+        <van-button class="etf-link-btn" plain block @click="openSse">上交所基金页面</van-button>
       </div>
-
-      <!-- 深交所基金专区：允许被框架嵌入 -->
-      <iframe v-if="exTab === 'szse'"
-              class="etf-frame"
-              src="https://fund.szse.cn/index.html"
-              title="深交所基金信息"
-              loading="lazy"
-              referrerpolicy="no-referrer"></iframe>
-
-      <!-- 上交所：官网 frame-ancestors 限制，只能用新窗口打开 -->
-      <div v-else class="etf-frame-tip">
-        <p>上交所官网设置了框架嵌入限制（frame-ancestors），页面内无法直接展示。</p>
-        <van-button class="etf-link-btn" plain block @click="openSse">前往上交所基金页面</van-button>
-      </div>
+      <p class="etf-note">点击后在新窗口打开交易所官方页面（上交所按当前沪市代码 {{ sseFundId }} 查询）。</p>
     </div>
   </main>
 </template>
@@ -200,6 +180,10 @@ import {
 const HISTORY_KEY = "etf_search_history";
 // 搜索记录最多保留条数
 const HISTORY_MAX = 10;
+// 上交所基金信息页（按 ETF 代码拼接 FUNDID）
+const SSE_URL = "https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=";
+// 未查询时使用的默认示例代码
+const SSE_DEFAULT_FUND = "512100";
 
 export default {
   name: "EtfView",
@@ -208,7 +192,6 @@ export default {
     return {
       code: "",           // 输入框代码（默认不预填、不自动查询）
       history: [],        // 搜索记录 [{code, name}]
-      exTab: "szse",      // 交易所内嵌页签：szse 深交所 / sse 上交所
       loading: false,     // 加载状态
       error: "",          // 错误提示
       tab: 0,             // 当前分页
@@ -222,6 +205,17 @@ export default {
   },
 
   computed: {
+    /** 上交所页面使用的基金代码：仅沪市（5 开头）代码可用，否则回退默认 */
+    sseFundId() {
+      const code = this.profile && this.profile.code;
+      return code && code.charAt(0) === "5" ? code : SSE_DEFAULT_FUND;
+    },
+
+    /** 上交所基金信息页完整地址 */
+    sseUrl() {
+      return SSE_URL + this.sseFundId;
+    },
+
     /** 最新价格：优先场内价，其次单位净值 */
     priceText() {
       const p = this.quote && this.quote.f43;
@@ -368,7 +362,7 @@ export default {
       this.history = this.history.filter((i) => i.code !== code);
       try {
         localStorage.setItem(HISTORY_KEY, JSON.stringify(this.history));
-      } catch (e) {}
+      } catch (e) { }
     },
 
     /** 清空全部搜索记录 */
@@ -376,7 +370,7 @@ export default {
       this.history = [];
       try {
         localStorage.removeItem(HISTORY_KEY);
-      } catch (e) {}
+      } catch (e) { }
     },
 
     /** 点击搜索记录：回填代码并查询 */
@@ -411,8 +405,8 @@ export default {
 
         // 行情、指数、增强信息并行获取，单项失败不影响整体
         const tasks = [
-          fetchQuote(code).then((q) => { this.quote = q; }).catch(() => {}),
-          fetchIndexQuote(code).then((i) => { this.indexInfo = i; }).catch(() => {}),
+          fetchQuote(code).then((q) => { this.quote = q; }).catch(() => { }),
+          fetchIndexQuote(code).then((i) => { this.indexInfo = i; }).catch(() => { }),
           fetchFundExtra(code).then((e) => {
             if (!e) return;
             this.extraBasic = e.basic;
@@ -426,7 +420,7 @@ export default {
                 change: null,
               };
             }
-          }).catch(() => {}),
+          }).catch(() => { }),
         ];
         await Promise.all(tasks);
 
@@ -481,17 +475,14 @@ export default {
       window.open("https://fundf10.eastmoney.com/jbgk_" + code + ".html", "_blank", "noopener");
     },
 
-    /** 新窗口打开当前选中的交易所基金页面 */
-    openExchange() {
-      const url = this.exTab === "szse"
-        ? "https://fund.szse.cn/index.html"
-        : "https://www.sse.com.cn/assortment/fund/etf/";
-      window.open(url, "_blank", "noopener");
+    /** 新窗口打开深交所基金页面 */
+    openSzse() {
+      window.open("https://fund.szse.cn/index.html", "_blank", "noopener");
     },
 
-    /** 打开上交所 ETF 页面（受嵌入限制，只能新窗口访问） */
+    /** 新窗口打开上交所基金信息页 */
     openSse() {
-      window.open("https://www.sse.com.cn/assortment/fund/etf/", "_blank", "noopener");
+      window.open(this.sseUrl, "_blank", "noopener");
     },
   },
 };
