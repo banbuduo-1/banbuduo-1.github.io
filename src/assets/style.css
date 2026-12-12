@@ -344,6 +344,11 @@ body.etf-body {
   background: #0a1120;
 }
 
+/* ===== 图片水印工具页（独立页，简洁浅灰底） ===== */
+body.wm-body {
+  background: #f3f4f6;
+}
+
 /* 内容容器：限制宽度并居中，适配手机与桌面 */
 .etf-page > * {
   max-width: 960px;
