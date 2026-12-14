@@ -9,7 +9,7 @@ import Layout from "../views/Layout.vue";
 import Home from "../views/Home.vue";
 import GroupView from "../views/GroupView.vue";
 import EtfView from "../views/EtfView.vue";
-import WatermarkView from "../views/WatermarkView.vue";
+import ToolsView from "../views/ToolsView.vue";
 
 // 安装路由插件
 Vue.use(VueRouter);
@@ -30,8 +30,8 @@ export default new VueRouter({
     },
     // ETF 数据查询页：无首页入口，直接访问 /#/etf 进入
     { path: "/etf", name: "etf", component: EtfView ,title:"ETF数据查询"},
-    // 图片水印工具页：本地给图片添加水印，/#/watermark 进入
-    { path: "/watermark", name: "watermark", component: WatermarkView, title: "图片水印" },
+    // 工具箱独立入口：图片水印 + Base64 转换，/#/tools 进入
+    { path: "/tools", name: "tools", component: ToolsView, title: "工具箱" },
     // 未知路径一律回主页面
     { path: "*", redirect: "/" },
   ],

@@ -349,6 +349,11 @@ body.wm-body {
   background: #f3f4f6;
 }
 
+/* ===== 工具箱独立入口（水印 / Base64），与游戏书签无关 ===== */
+body.tools-body {
+  background: #f3f4f6;
+}
+
 /* 内容容器：限制宽度并居中，适配手机与桌面 */
 .etf-page > * {
   max-width: 960px;

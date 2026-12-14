@@ -14,10 +14,6 @@
                 icon="bookmark-o"
                 is-link clickable
                 @click="goGroup(gi)" />
-      <!-- 工具入口：图片水印（与账号分组区分，用独立图标） -->
-      <van-cell title="图片水印工具" label="本地给图片添加水印"
-                icon="photo-o" is-link clickable
-                @click="goWatermark" />
     </van-cell-group>
   </main>
 </template>
@@ -46,11 +42,6 @@ export default {
     /** 进入指定分组子页面 */
     goGroup(gi) {
       this.$router.push("/group/" + gi);
-    },
-
-    /** 进入图片水印工具页 */
-    goWatermark() {
-      this.$router.push("/watermark");
     },
 
     /**

@@ -1,11 +1,8 @@
 <template>
-  <!-- 图片水印工具页：从独立 HTML 改造为 Vue 单文件组件，全部处理在浏览器本地完成 -->
-  <main class="watermark-app">
+  <!-- 图片水印模块：作为工具箱子模块使用，处理全部在浏览器本地完成 -->
+  <div class="watermark-app">
     <!-- 左侧控制面板 -->
     <div class="panel">
-      <router-link to="/home" class="wm-back">← 返回首页</router-link>
-      <h1>图片水印</h1>
-
       <label for="fileInput">选择图片</label>
       <input id="fileInput" ref="fileInput" type="file" accept="image/*"
              :disabled="processing" @change="onFileChange" />
@@ -113,7 +110,7 @@
         <a :href="downloadUrl" :download="downloadName">下载水印图</a>
       </div>
     </div>
-  </main>
+  </div>
 </template>
 
 <script>
@@ -144,7 +141,7 @@ const CACHE_FIELDS = [
 let lastSaveTs = 0;
 
 export default {
-  name: "WatermarkView",
+  name: "WatermarkTool",
 
   data() {
     return {
@@ -500,11 +497,6 @@ export default {
   border-radius: 10px;
   padding: 14px;
   background: #fff;
-}
-
-h1 {
-  font-size: 18px;
-  margin: 0 0 12px;
 }
 
 label {
