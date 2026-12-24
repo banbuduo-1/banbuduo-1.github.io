@@ -1,6 +1,7 @@
 /* ============================================================
-   游戏书签页样式表（Vant 2 版 · 浅色樱花主题）
-   偏白背景 + Vant 组件样式覆盖，适配手机与电脑
+   游戏书签页样式表（Vant 2 版 · 多主题）
+   主题通过 body 上的 theme-xxx class 切换（见 store.js），
+   :root 内为默认樱花主题，其余主题覆盖同名变量与页面背景。
    ============================================================ */
 
 /* ===== 基础重置 ===== */
@@ -11,18 +12,87 @@
   -webkit-tap-highlight-color: transparent; /* 去除移动端点击高亮 */
 }
 
+/* ===== 主题一：樱花粉（默认） ===== */
 :root {
   --card: rgba(255, 255, 255, 0.72);     /* 卡片底色：白色半透 */
   --card-br: rgba(214, 140, 170, 0.28);  /* 卡片描边：浅樱粉 */
   --txt: #3d2b38;                        /* 主文字：深灰紫 */
   --sub: #8a7b88;                        /* 次要文字 */
   --acc: #e0699a;                        /* 强调色：樱粉 */
+  --acc-deep: #c25685;                   /* 强调色（深）：描边按钮文字 */
+  --acc-line: rgba(224, 105, 154, 0.42); /* 强调描边 */
+  --acc-soft: rgba(224, 105, 154, 0.09); /* 强调淡底 */
+  --acc-softer: rgba(224, 105, 154, 0.06);
+  --acc-soft-strong: rgba(224, 105, 154, 0.2);  /* 强调淡底（按下） */
+  --pressed-bg: rgba(224, 105, 154, 0.14);      /* 卡片按下保持态底色 */
+  --pressed-shadow: rgba(224, 105, 154, 0.22);
   --panel: #fffdfe;                      /* 弹层面板底色 */
+  --panel-glow: linear-gradient(180deg, rgba(255, 233, 243, 0.85), rgba(255, 253, 254, 0) 120px);
+  --bar-bg: rgba(255, 255, 255, 0.82);   /* 底部悬浮条底色 */
+  --bar-shadow: rgba(176, 122, 152, 0.18);
+  --card-shadow: rgba(176, 122, 152, 0.12);
+  --cell-line: rgba(214, 140, 170, 0.18);/* 列表分割线 */
+  --hover-bg: rgba(255, 255, 255, 0.92); /* 桌面悬停底色 */
+  --grad: linear-gradient(90deg, #f58fb6, #e0699a 55%, #b98cd8); /* 主按钮渐变 */
+  --grad-line: linear-gradient(90deg, #f58fb6, #b98cd8);         /* 弹窗标题下装饰线 */
+  --btn-shadow: rgba(224, 105, 154, 0.32);/* 主按钮投影 */
+}
+
+/* ===== 主题二：暗夜蓝（深色） ===== */
+body.theme-dark {
+  --card: rgba(255, 255, 255, 0.06);
+  --card-br: rgba(255, 255, 255, 0.10);
+  --txt: #e8eef9;
+  --sub: #8ea0bd;
+  --acc: #4f8cff;
+  --acc-deep: #6ea8ff;
+  --acc-line: rgba(79, 140, 255, 0.45);
+  --acc-soft: rgba(79, 140, 255, 0.10);
+  --acc-softer: rgba(79, 140, 255, 0.07);
+  --acc-soft-strong: rgba(79, 140, 255, 0.22);
+  --pressed-bg: rgba(79, 140, 255, 0.16);
+  --pressed-shadow: rgba(79, 140, 255, 0.28);
+  --panel: #131c30;
+  --panel-glow: linear-gradient(180deg, rgba(64, 110, 220, 0.18), rgba(19, 28, 48, 0) 120px);
+  --bar-bg: rgba(16, 24, 40, 0.85);
+  --bar-shadow: rgba(3, 10, 26, 0.45);
+  --card-shadow: rgba(3, 10, 26, 0.4);
+  --cell-line: rgba(255, 255, 255, 0.08);
+  --hover-bg: rgba(255, 255, 255, 0.12);
+  --grad: linear-gradient(90deg, #4f8cff, #7c5cff);
+  --grad-line: linear-gradient(90deg, #4f8cff, #7c5cff);
+  --btn-shadow: rgba(47, 111, 224, 0.35);
+}
+
+/* ===== 主题三：海洋蓝（浅色） ===== */
+body.theme-ocean {
+  --card: rgba(255, 255, 255, 0.75);
+  --card-br: rgba(120, 170, 214, 0.30);
+  --txt: #22384a;
+  --sub: #7b8fa0;
+  --acc: #2f9be8;
+  --acc-deep: #1d82c4;
+  --acc-line: rgba(47, 155, 232, 0.42);
+  --acc-soft: rgba(47, 155, 232, 0.09);
+  --acc-softer: rgba(47, 155, 232, 0.06);
+  --acc-soft-strong: rgba(47, 155, 232, 0.2);
+  --pressed-bg: rgba(47, 155, 232, 0.14);
+  --pressed-shadow: rgba(47, 155, 232, 0.22);
+  --panel: #fdfeff;
+  --panel-glow: linear-gradient(180deg, rgba(227, 243, 255, 0.9), rgba(253, 254, 255, 0) 120px);
+  --bar-bg: rgba(255, 255, 255, 0.82);
+  --bar-shadow: rgba(96, 140, 180, 0.18);
+  --card-shadow: rgba(96, 140, 180, 0.12);
+  --cell-line: rgba(120, 170, 214, 0.2);
+  --hover-bg: rgba(255, 255, 255, 0.95);
+  --grad: linear-gradient(90deg, #4fb3f0, #2f9be8 55%, #38c6c0);
+  --grad-line: linear-gradient(90deg, #4fb3f0, #38c6c0);
+  --btn-shadow: rgba(47, 155, 232, 0.32);
 }
 
 body {
   font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-  /* 浅色樱花主题背景：白粉基调 + 淡紫/淡蓝光晕 */
+  /* 樱花主题背景：白粉基调 + 淡紫/淡蓝光晕 */
   background:
     radial-gradient(900px 600px at 85% -10%, #ffe3ee 0%, transparent 60%),
     radial-gradient(800px 600px at -10% 110%, #e6efff 0%, transparent 55%),
@@ -31,6 +101,24 @@ body {
   color: var(--txt);
   min-height: 100vh;
   padding-bottom: 40px;
+}
+
+/* 暗夜主题背景：深蓝黑底 + 蓝色光晕 */
+body.theme-dark {
+  background:
+    radial-gradient(900px 520px at 84% -12%, rgba(64, 110, 220, 0.30) 0%, transparent 60%),
+    radial-gradient(760px 480px at -12% 108%, rgba(28, 78, 160, 0.24) 0%, transparent 58%),
+    linear-gradient(180deg, #0b1220 0%, #0d1526 55%, #0a1120 100%);
+  background-attachment: fixed;
+}
+
+/* 海洋主题背景：浅蓝白基调 + 青蓝光晕 */
+body.theme-ocean {
+  background:
+    radial-gradient(900px 600px at 85% -10%, #d6ecff 0%, transparent 60%),
+    radial-gradient(800px 600px at -10% 110%, #d9f5ef 0%, transparent 55%),
+    linear-gradient(165deg, #f8fcff, #eef7ff 45%, #f2fbfa);
+  background-attachment: fixed;
 }
 
 .wrap {
@@ -50,7 +138,7 @@ body {
   z-index: 50;
   max-width: 640px;
   width: calc(100% - 24px);
-  background: rgba(255, 255, 255, 0.82);
+  background: var(--bar-bg);
   backdrop-filter: blur(12px);
   border: 1px solid var(--card-br);
   border-radius: 16px;
@@ -58,7 +146,7 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
-  box-shadow: 0 8px 26px rgba(176, 122, 152, 0.18);
+  box-shadow: 0 8px 26px var(--bar-shadow);
 }
 .global-bar .label {
   font-size: 13px;
@@ -80,9 +168,11 @@ body {
   font-weight: 600;
   border: none;
 }
-/* 选择线路按钮：粉紫渐变 + 樱粉投影，与主题呼应 */
+/* 选择线路按钮：主题渐变 + 投影（渐变随皮肤切换） */
 .global-bar .swap-btn.van-button {
-  box-shadow: 0 6px 16px rgba(224, 105, 154, 0.32);
+  background: var(--grad);
+  color: #fff;
+  box-shadow: 0 6px 16px var(--btn-shadow);
 }
 /* Vant 按钮按下反馈 */
 .global-bar .van-button:active {
@@ -94,14 +184,27 @@ body {
   font-size: 15px;
 }
 
-/* 下载游戏按钮：樱粉描边 + 淡粉底，与主题统一 */
+/* 下载游戏按钮：强调色描边 + 淡底，与主题统一 */
 .global-bar .dl-btn.van-button {
-  border: 1px solid rgba(224, 105, 154, 0.42);
-  background: rgba(224, 105, 154, 0.09);
-  color: #c25685;
+  border: 1px solid var(--acc-line);
+  background: var(--acc-soft);
+  color: var(--acc-deep);
 }
 .global-bar .dl-btn.van-button:active {
-  background: rgba(224, 105, 154, 0.2);
+  background: var(--acc-soft-strong);
+}
+
+/* 换肤按钮：正方形图标按钮，风格与下载按钮一致 */
+.global-bar .theme-btn.van-button {
+  flex: 0 0 42px;
+  width: 42px;
+  padding: 0;
+  border: 1px solid var(--acc-line);
+  background: var(--acc-soft);
+  color: var(--acc-deep);
+}
+.global-bar .theme-btn.van-button:active {
+  background: var(--acc-soft-strong);
 }
 
 /* 移动端隐藏下载按钮（.exe 只给 PC 用） */
@@ -131,14 +234,14 @@ body {
   border-radius: 16px;
   overflow: hidden;
   background: var(--card);
-  box-shadow: 0 6px 24px rgba(176, 122, 152, 0.12);
+  box-shadow: 0 6px 24px var(--card-shadow);
 }
 .home-list .van-cell {
   background: transparent;
   padding: 16px;
 }
 .home-list .van-cell::after {
-  border-color: rgba(214, 140, 170, 0.18); /* 分割线改为浅樱粉 */
+  border-color: var(--cell-line); /* 分割线用主题分隔色 */
 }
 .home-list .van-cell__title {
   color: var(--txt);
@@ -229,14 +332,14 @@ body {
 /* 按下保持态：按下卡片后持续高亮，直到按下下一张（拖拽链接时也能看清按的是哪张） */
 .card.pressed {
   border-color: var(--acc);
-  background: rgba(224, 105, 154, 0.14);
-  box-shadow: 0 0 0 1px var(--acc), 0 4px 16px rgba(224, 105, 154, 0.22);
+  background: var(--pressed-bg);
+  box-shadow: 0 0 0 1px var(--acc), 0 4px 16px var(--pressed-shadow);
 }
 /* 桌面端悬停反馈 */
 @media (hover: hover) {
   .card:hover {
-    border-color: rgba(224, 105, 154, 0.45);
-    background: rgba(255, 255, 255, 0.92);
+    border-color: var(--acc-line);
+    background: var(--hover-bg);
   }
 }
 
@@ -252,8 +355,8 @@ body {
 /* ===== 线路选择弹窗（Vant Popup） ===== */
 .picker-popup.van-popup {
   background: var(--panel);
-  /* 顶部一层极淡粉光，与页面背景衔接 */
-  background-image: linear-gradient(180deg, rgba(255, 233, 243, 0.85), rgba(255, 253, 254, 0) 120px);
+  /* 顶部一层主题色微光，与页面背景衔接 */
+  background-image: var(--panel-glow);
 }
 .picker-title {
   position: relative;
@@ -264,7 +367,7 @@ body {
   color: var(--txt);
   letter-spacing: 1px;
 }
-/* 标题下方一小段樱粉短线，替代生硬的分割线 */
+/* 标题下方一小段主题渐变短线，替代生硬的分割线 */
 .picker-title::after {
   content: "";
   display: block;
@@ -272,7 +375,7 @@ body {
   height: 3px;
   margin: 8px auto 0;
   border-radius: 2px;
-  background: linear-gradient(90deg, #f58fb6, #b98cd8);
+  background: var(--grad-line);
 }
 /* 弹窗内单元格适配 */
 .picker-popup .van-cell {
@@ -284,7 +387,7 @@ body {
   font-weight: 500;
 }
 .picker-popup .van-cell::after {
-  border-color: rgba(214, 140, 170, 0.18);
+  border-color: var(--cell-line);
 }
 /* 线路颜色圆点 */
 .picker-popup .dot {
@@ -302,12 +405,16 @@ body {
 .picker-footer {
   padding: 6px 16px 20px;
 }
-/* 取消按钮：樱粉描边 + 淡粉底，弱化视觉权重 */
+/* 取消按钮：强调色描边 + 淡底，弱化视觉权重 */
 .picker-footer .van-button {
-  border-color: rgba(224, 105, 154, 0.35);
-  background: rgba(224, 105, 154, 0.06);
-  color: #c25685;
+  border-color: var(--acc-line);
+  background: var(--acc-softer);
+  color: var(--acc-deep);
   border-radius: 10px;
+}
+/* 「当前」标记：用主题强调色，替换 Vant 默认蓝 */
+.picker-popup .cur-tag.van-tag {
+  background: var(--acc);
 }
 
 footer {
